@@ -68,10 +68,18 @@ header.hero {
   background: radial-gradient(70% 60% at 12% 0%, color-mix(in srgb, var(--accent) 11%, transparent) 0%, color-mix(in srgb, var(--accent) 5%, transparent) 40%, transparent 72%);
 }
 .status {
-  display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted);
-  border: 1px solid var(--line-2); padding: 5px 12px 5px 10px; border-radius: 999px; margin-bottom: 28px;
+  display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 500; color: var(--text);
+  border: 1px solid var(--line-2); padding: 9px 18px 9px 14px; border-radius: 999px; margin-bottom: 16px;
 }
-.status i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
+.status i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 25%, transparent); }
+/* Coordonnées en haut de page */
+.coords { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 32px; padding: 0 0 0 4px; font-size: 15px; color: var(--muted); }
+.coords li, .coords a { display: inline-flex; align-items: center; gap: 8px; }
+.coords a { color: var(--text); transition: color 150ms ease; }
+.coords svg { width: 16px; height: 16px; flex: none; color: var(--accent-2); }
+@media (hover: hover) { .coords a:hover { color: var(--accent-2); } }
+.sub a.inline { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent-2); }
+@media (hover: hover) { .sub a.inline:hover { color: var(--accent-2); } }
 h1 { font-size: clamp(40px, 6.4vw, 72px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 600; margin: 0 0 24px; }
 h1 em { font-style: normal; color: var(--muted); }
 h1 .hl { white-space: nowrap; background: var(--hl); -webkit-background-clip: text; background-clip: text; color: transparent; }

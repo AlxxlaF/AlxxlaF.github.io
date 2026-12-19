@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#130d08" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FDF6EE" media="(prefers-color-scheme: light)">
+<title>Paroisse Brunoy Val d'Yerres · Alexandre Fernandes</title>
+<meta name="description" content="Informaticien bénévole du Secteur catholique Brunoy Val d'Yerres : reconstruction du site, règles de sécurité et documentation.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Alexandre Fernandes <span>· Paris</span></a>
+    <ul>
+      <li><a href="../index.html#projets">Projets</a></li>
+      <li><a href="../index.html#parcours">Parcours</a></li>
+      <li><a href="../index.html#diplome">Diplôme</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="p-head">
+    <div class="wrap">
+      <a class="back" href="../index.html#projets"><span aria-hidden="true">←</span> Tous les projets</a>
+      <p class="tag" data-s="benevolat">Bénévolat · informatique d'une paroisse</p>
+      <h1>Paroisse Brunoy Val d'Yerres</h1>
+      <p class="lead">Le nouveau site du secteur, que le secrétariat met à jour lui-même.</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="p-cover"><img src="../img/paroisse.jpg" alt="Page d'accueil du nouveau site du secteur : horaires des messes et église Saint-Médard de Brunoy" width="1060" height="530"></div>
+    <ul class="facts">
+      <li><b>69</b><span>pages publiques, prérendues en HTML</span></li>
+      <li><b>1 300+</b><span>tests automatisés</span></li>
+      <li><b>974</b><span>feuilles paroissiales sauvées, de 1999 à 2026</span></li>
+      <li><b>0</b><span>cookie et service tiers pour les visiteurs</span></li>
+    </ul>
+
+    <div class="p-body">
+      <article class="p-main">
+          <h2>Pourquoi</h2>
+          <p>Je suis l'informaticien bénévole du Secteur catholique Brunoy Val d'Yerres, qui couvre cinq communes de l'Essonne. En septembre 2026, l'ancien site a dû être débranché. Les paroissiens, souvent âgés et sur téléphone, n'avaient plus d'endroit où trouver l'heure d'une messe ou le numéro d'un accueil. Il fallait un nouveau site, rapidement, que le secrétariat puisse ensuite tenir à jour sans moi.</p>
+
+          <h2>Sauver l'ancien contenu</h2>
+          <p>Avant de construire quoi que ce soit, j'ai récupéré ce qui pouvait l'être : les pages, plus de mille documents et 974 feuilles d'information paroissiale, de 1999 à 2026. Les pages manquantes sont venues de la Wayback Machine. Chaque page reprise garde sa source et la date à laquelle elle a été relevée, et un manque reste signalé plutôt que comblé au hasard. Une relecture de 50 pages contre leur source a encore trouvé treize erreurs, que j'ai corrigées.</p>
+
+          <h2>Un site statique, et un petit serveur pour le secrétariat</h2>
+          <p>Les visiteurs ne reçoivent que des pages HTML déjà prêtes, servies par Nginx. Il n'y a ni base de données ni code serveur sur leur chemin, donc presque rien à attaquer, et un affichage immédiat. Sur un téléphone, l'heure de la prochaine messe apparaît sans avoir à faire défiler la page.</p>
+          <p>Le secrétariat, lui, se connecte à une petite administration. Il modifie le texte directement sur la page, ajoute des photos, dépose la feuille paroissiale de la semaine. Quand il publie, toutes les pages sont régénérées d'un coup. Si quelque chose échoue, rien ne change en ligne, et l'on peut revenir à l'une des 50 dernières versions.</p>
+
+          <h2>Sécurité</h2>
+          <p>Il n'y a qu'un compte d'administration. Le mot de passe est haché avec scrypt, la session tient dans un cookie protégé, et cinq échecs bloquent la connexion pendant quinze minutes. Sur le serveur, celui qui publie n'exécute jamais le code du dépôt, et le service tourne sous un compte sans shell. Une sauvegarde part chaque nuit à 3 h et reste trente jours. Les adresses IP des visiteurs sont tronquées avant d'être écrites dans le journal.</p>
+
+          <h2>Où en est le projet</h2>
+          <p>Le site est en cours de validation par le secrétariat, avant son ouverture sur le nom de domaine du secteur. J'ai écrit pour l'équipe un guide d'utilisation en français simple, ainsi que les procédures de mise à jour et de restauration.</p>
+      </article>
+      <aside class="p-aside">
+        <h2>Rôle</h2>
+        <p>Informaticien bénévole.</p>
+        <h2>Technique</h2>
+        <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Express</span><span class="chip">SQLite</span><span class="chip">Nginx</span><span class="chip">systemd</span><span class="chip">ProseMirror</span><span class="chip">Vitest</span></div>
+        <p class="note">Photographie de l'église : Alexandre Fernandes.</p>
+      </aside>
+    </div>
+
+    <div class="p-nav">
+      <a href="musikkk.html"><small><span aria-hidden="true">←</span> Projet précédent</small><b>Musikkk</b></a>
+      <a class="next" href="miradei.html"><small>Projet suivant <span aria-hidden="true">→</span></small><b>Miradei</b></a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Alexandre Fernandes · Paris</div>
+</footer>
+
+<script src="../site.js" defer></script>
+</body>
+</html>

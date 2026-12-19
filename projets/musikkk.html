@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#130d08" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FDF6EE" media="(prefers-color-scheme: light)">
+<title>Musikkk · Alexandre Fernandes</title>
+<meta name="description" content="Musikkk : un lecteur de musique sur iPhone et PC, dont les visuels réagissent au son en temps réel.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Alexandre Fernandes <span>· Paris</span></a>
+    <ul>
+      <li><a href="../index.html#projets">Projets</a></li>
+      <li><a href="../index.html#parcours">Parcours</a></li>
+      <li><a href="../index.html#diplome">Diplôme</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="p-head">
+    <div class="wrap">
+      <a class="back" href="../index.html#projets"><span aria-hidden="true">←</span> Tous les projets</a>
+      <p class="tag" data-s="perso">Application de musique · projet personnel</p>
+      <h1>Musikkk</h1>
+      <p class="lead">Mon lecteur de musique personnel, avec des visuels qui suivent vraiment ce qu'on entend.</p>
+      <div class="actions"><a class="btn primary" href="https://youtu.be/5OYI_NCLjMM" target="_blank" rel="noopener">Voir la démo sur YouTube</a></div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="video" data-yt="5OYI_NCLjMM" data-titre="Démo vidéo de Musikkk">
+      <a href="https://youtu.be/5OYI_NCLjMM" target="_blank" rel="noopener" aria-label="Voir la démo vidéo de Musikkk">
+        <img src="../img/musikkk-app.jpg" alt="" width="1600" height="898">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        <span class="label">Voir la démo en vidéo</span>
+      </a>
+    </div>
+    <ul class="facts">
+      <li><b>41</b><span>scènes visuelles</span></li>
+      <li><b>1 200+</b><span>tests automatisés sur l'ensemble du projet</span></li>
+      <li><b>471</b><span>versions en moins de quatre mois</span></li>
+      <li><b>4 pistes</b><span>basse, batterie, voix, autres instruments</span></li>
+    </ul>
+
+    <div class="p-body">
+      <article class="p-main">
+          <h2>Pourquoi</h2>
+          <p>Je voulais écouter ma musique avec des visuels qui suivent vraiment ce qu'on entend, pas un égaliseur qui saute en rythme. Aucune application ne le faisait comme je l'imaginais, alors je l'ai construite pour moi. La musique vient de mes propres achats.</p>
+          <div class="gallery">
+            <img src="../img/musikkk-2.jpg" alt="Scène de Musikkk : ondes colorées" width="1280" height="720" loading="lazy">
+            <img src="../img/musikkk-3.jpg" alt="Scène de Musikkk : kaléidoscope" width="1280" height="720" loading="lazy">
+            <img src="../img/musikkk-4.jpg" alt="Scène de Musikkk : barres de fréquences" width="1280" height="720" loading="lazy">
+          </div>
+
+          <h2>Sur iPhone</h2>
+          <p>L'application est en React Native, avec un moteur audio natif écrit en Swift. Elle lit ma bibliothèque depuis mon propre serveur et en garde une copie locale pour fonctionner sans réseau.</p>
+          <p>Pour les visuels, le serveur sépare chaque morceau en quatre pistes (batterie, basse, voix et le reste), puis mesure toutes les 20 millisecondes l'énergie, la brillance, les attaques ou la hauteur de chacune. Ce calcul prend plusieurs minutes par morceau, il tourne donc en arrière-plan. À la lecture, chaque instrument pilote une partie de l'image. La batterie fait pulser, la basse donne l'ampleur, la hauteur des notes oriente la couleur.</p>
+
+          <h2>Sur PC</h2>
+          <p>Sur PC, il n'y a pas de pistes préparées à l'avance. L'application capte le son de l'ordinateur, quelle que soit sa source, et l'analyse en direct. Elle découpe le son en bandes de fréquences, repère les attaques et estime le tempo. Elle est pensée pour un écran OLED en paysage, avec un noir absolu et des menus qui disparaissent au bout de quatre secondes. Le moteur graphique, écrit en WebGL2, est le même que sur iPhone, avec 41 scènes.</p>
+
+          <h2>Ce qui a coincé</h2>
+          <p>Mon premier moteur graphique plantait sur iPhone. Je suis passé à WebGL2 dans une vue web, ce qui m'a aussi permis de livrer de nouvelles scènes sans recompiler l'application. Sous Windows, la compilation du shader figeait l'écran près de 100 secondes avec Direct3D. En forçant OpenGL, on descend à une douzaine.</p>
+          <p>Le projet compte plus de 1 200 tests. Pour les visuels, un outil compare au pixel près l'image avant et après chaque modification.</p>
+      </article>
+      <aside class="p-aside">
+        <h2>Rôle</h2>
+        <p>Créateur et développeur.</p>
+        <h2>Technique</h2>
+        <div class="chips"><span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">Swift</span><span class="chip">FastAPI</span><span class="chip">SQLite</span><span class="chip">WebGL2</span><span class="chip">TypeScript</span><span class="chip">Electron</span><span class="chip">Python</span></div>
+        <a class="btn" href="https://youtu.be/5OYI_NCLjMM" target="_blank" rel="noopener">Voir la démo sur YouTube</a>
+      </aside>
+    </div>
+
+    <div class="p-nav">
+      <a href="kintana.html"><small><span aria-hidden="true">←</span> Projet précédent</small><b>Kintana</b></a>
+      <a class="next" href="paroisse.html"><small>Projet suivant <span aria-hidden="true">→</span></small><b>Paroisse Brunoy Val d'Yerres</b></a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Alexandre Fernandes · Paris</div>
+</footer>
+
+<script src="../site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#130d08" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FDF6EE" media="(prefers-color-scheme: light)">
+<title>Herewejob · Alexandre Fernandes</title>
+<meta name="description" content="Herewejob : un agrégateur qui réunit les offres de plus de quinze sites d'emploi dans une seule recherche.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Alexandre Fernandes <span>· Paris</span></a>
+    <ul>
+      <li><a href="../index.html#projets">Projets</a></li>
+      <li><a href="../index.html#parcours">Parcours</a></li>
+      <li><a href="../index.html#diplome">Diplôme</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="p-head">
+    <div class="wrap">
+      <a class="back" href="../index.html#projets"><span aria-hidden="true">←</span> Tous les projets</a>
+      <p class="tag" data-s="prod">Agrégateur d'offres d'emploi · en ligne</p>
+      <h1>Herewejob</h1>
+      <p class="lead">Toutes les offres d'emploi en une seule recherche. Au départ, un script pour ma propre recherche.</p>
+      <div class="actions"><a class="btn primary" href="https://herewejob.fr" target="_blank" rel="noopener">Ouvrir herewejob.fr</a></div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="p-cover"><img src="../img/herewejob-accueil.jpg" alt="Page d'accueil de Herewejob, avec sa barre de recherche d'offres" width="1600" height="515"></div>
+    <ul class="facts">
+      <li><b>≈ 30 000</b><span>offres en ligne en décembre 2026</span></li>
+      <li><b>13</b><span>sources collectées en continu</span></li>
+      <li><b>247</b><span>points d'entrée dans l'API</span></li>
+      <li><b>9 critères</b><span>pour le score de compatibilité</span></li>
+    </ul>
+
+    <div class="p-body">
+      <article class="p-main">
+          <h2>Pourquoi</h2>
+          <p>En février 2026, je cherchais un poste et je passais mes matinées à ouvrir les mêmes sites : France Travail, Indeed, Welcome to the Jungle, l'Apec. Une bonne partie des offres revenait d'un site à l'autre. J'ai d'abord écrit un script qui les rassemblait pour moi, sous le nom de JobRadar. Il est devenu Herewejob, un site ouvert à tous les métiers.</p>
+
+          <h2>Ce qu'on y trouve</h2>
+          <p>On cherche une offre par métier, lieu, contrat ou télétravail, ou directement sur une carte. Une fois connecté, on retrouve les offres classées selon son profil, ses candidatures dans un tableau à colonnes, et une alerte quand une nouvelle offre correspond. Il y a aussi des outils pour préparer sa candidature, de l'analyse du CV face à une offre jusqu'à la lettre de motivation.</p>
+          <p>Les recruteurs peuvent consulter des profils anonymes. Ils voient les compétences, jamais le nom ni l'e-mail, tant que le candidat n'a pas accepté d'être contacté.</p>
+          <div class="shots">
+            <figure class="figure wide"><img src="../img/herewejob-selection.jpg" alt="Offres sélectionnées avec leur score de compatibilité" width="1272" height="824" loading="lazy"><figcaption>Les offres sélectionnées pour le candidat, avec leur score de compatibilité.</figcaption></figure>
+            <figure class="figure"><img src="../img/herewejob-kanban.jpg" alt="Tableau Kanban de suivi des candidatures" width="1126" height="708" loading="lazy"><figcaption>Le suivi des candidatures, de l'offre mise en favori à l'entretien.</figcaption></figure>
+            <figure class="figure"><img src="../img/herewejob-alertes.jpg" alt="Liste des alertes reçues" width="956" height="886" loading="lazy"><figcaption>Les alertes sur les nouvelles offres compatibles.</figcaption></figure>
+            <figure class="figure"><img src="../img/herewejob-ats.jpg" alt="Outil d'analyse de compatibilité ATS" width="952" height="840" loading="lazy"><figcaption>L'analyse de compatibilité entre un CV et une offre.</figcaption></figure>
+            <figure class="figure"><img src="../img/herewejob-lettre.jpg" alt="Outil de rédaction de lettre de motivation" width="926" height="845" loading="lazy"><figcaption>La lettre de motivation rédigée à partir du CV et de l'offre.</figcaption></figure>
+          </div>
+
+          <h2>Récupérer les offres</h2>
+          <p>Chaque site demande sa propre méthode. France Travail a une API officielle, que j'interroge département par département. Pour Welcome to the Jungle, l'Apec ou Meteojob, j'utilise les API de recherche que leurs propres pages appellent. Les sites qui n'affichent leurs offres qu'en JavaScript passent par un navigateur automatisé, Playwright.</p>
+          <p>Chaque collecteur tourne dans son propre processus, avec une limite de temps. Quand un site modifie sa page, ce qui arrive souvent, seul son collecteur tombe et les autres continuent.</p>
+
+          <h2>Nettoyer les données</h2>
+          <p>La collecte a été la partie facile. Le plus long a été de rendre les offres comparables entre elles. Les sites décrivent les secteurs avec plus de 500 libellés différents, que j'ai ramenés à une vingtaine. 183 000 offres d'agences d'intérim étaient classées en ressources humaines, parce que c'est le métier de l'agence et pas celui du poste. Une source annonçait comme mensuels des salaires qui étaient en fait annuels. Au-delà de 8 000 euros par mois, je considère maintenant qu'il s'agit d'un salaire annuel.</p>
+          <p>Pour les doublons, je calcule deux empreintes. La première reconnaît une offre déjà vue sur la même source, pour la mettre à jour. La seconde porte sur le titre et l'entreprise, sans les mentions H/F, et repère la même offre publiée ailleurs. Quand il existe plusieurs copies, je garde la plus complète.</p>
+          <p>Il faut aussi retirer les offres expirées. Vérifier une à une les 440 000 offres de France Travail aurait pris des jours. En comparant les identifiants en base avec ceux que renvoie l'API, environ 4 000 requêtes suffisent.</p>
+
+          <h2>Le score de compatibilité</h2>
+          <p>Le score compare l'offre au profil sur neuf critères, le poste comptant le plus. Je ne prends en compte que les critères que le candidat a renseignés, sinon un profil incomplet serait pénalisé. Au-delà de 80 %, le candidat reçoit une notification.</p>
+
+          <h2>Sécurité</h2>
+          <p>Le site garde des comptes et des CV, alors j'ai soigné l'authentification. Les mots de passe sont hachés avec bcrypt, la double authentification s'accompagne de codes de secours, et les jetons de connexion durent trente minutes et peuvent être révoqués. Plusieurs échecs verrouillent le compte, et une connexion depuis un nouvel appareil doit être confirmée par e-mail.</p>
+          <p>Les descriptions d'offres viennent de sites que je ne contrôle pas. Elles sont donc nettoyées une première fois sur le serveur, puis une seconde fois dans le navigateur avant d'être affichées.</p>
+
+          <h2>Côté technique</h2>
+          <p>L'API est en FastAPI, asynchrone de bout en bout, devant une base PostgreSQL. L'interface est en React. Le tout tourne sur un serveur Linux derrière Nginx et Cloudflare, et chaque mise à jour est déployée par GitHub Actions puis contrôlée automatiquement. L'IA sert à lire les CV importés (Claude) et à rédiger les lettres (Llama, via Groq).</p>
+      </article>
+      <aside class="p-aside">
+        <h2>Rôle</h2>
+        <p>Créateur et développeur.</p>
+        <h2>Technique</h2>
+        <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">SQLAlchemy</span><span class="chip">React</span><span class="chip">Playwright</span><span class="chip">Redis</span><span class="chip">Nginx</span><span class="chip">Cloudflare</span><span class="chip">GitHub Actions</span></div>
+        <a class="btn" href="https://herewejob.fr" target="_blank" rel="noopener">Ouvrir herewejob.fr</a>
+      </aside>
+    </div>
+
+    <div class="p-nav">
+      <a href="miradei.html"><small><span aria-hidden="true">←</span> Projet précédent</small><b>Miradei</b></a>
+      <a class="next" href="cyber-cockpit.html"><small>Projet suivant <span aria-hidden="true">→</span></small><b>Cyber Cockpit</b></a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Alexandre Fernandes · Paris</div>
+</footer>
+
+<script src="../site.js" defer></script>
+</body>
+</html>

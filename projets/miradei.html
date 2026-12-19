@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#130d08" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FDF6EE" media="(prefers-color-scheme: light)">
+<title>Miradei · Alexandre Fernandes</title>
+<meta name="description" content="Miradei : plateforme web et application mobile qui réunissent la prière, les lectures du jour et l'histoire des miracles catholiques.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Alexandre Fernandes <span>· Paris</span></a>
+    <ul>
+      <li><a href="../index.html#projets">Projets</a></li>
+      <li><a href="../index.html#parcours">Parcours</a></li>
+      <li><a href="../index.html#diplome">Diplôme</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="p-head">
+    <div class="wrap">
+      <a class="back" href="../index.html#projets"><span aria-hidden="true">←</span> Tous les projets</a>
+      <p class="tag" data-s="prod">Plateforme web et application mobile · en ligne, version bêta</p>
+      <h1>Miradei</h1>
+      <p class="lead">Prière, lectures du jour et histoire des miracles catholiques, sur le web et sur mobile. Gratuit, pour toujours.</p>
+      <div class="actions"><a class="btn primary" href="https://miradei.com" target="_blank" rel="noopener">Ouvrir miradei.com</a></div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="p-cover"><img src="../img/miradei.jpg" alt="Page d'accueil de Miradei, avec son globe interactif" width="1556" height="753"></div>
+    <ul class="facts">
+      <li><b>354</b><span>miracles documentés</span></li>
+      <li><b>2 600+</b><span>pages référencées dans le plan du site</span></li>
+      <li><b>74</b><span>écrans dans l'application</span></li>
+      <li><b>3 langues</b><span>dans l'application, hors connexion</span></li>
+    </ul>
+
+    <div class="p-body">
+      <article class="p-main">
+          <h2>Pourquoi</h2>
+          <p>Les ressources catholiques en ligne sont dispersées. L'évangile du jour est sur un site, les horaires de messe sur un autre, et l'histoire des miracles dans des pages dont on ne connaît pas toujours la source. Miradei les rassemble. Le site est gratuit et le restera, sans publicité ni abonnement.</p>
+          <p>Le contenu demande autant de soin que le code. Chaque fait sur un miracle ou un saint s'appuie sur plusieurs sources, et quand on n'est pas sûr, on ne publie pas.</p>
+
+          <h2>Le site</h2>
+          <p>Le site est en React. Le globe de la page d'accueil est fait avec Three.js, la carte des miracles et des pèlerinages avec CesiumJS, et les cartes des messes avec Leaflet. Derrière, un serveur Express et une base SQLite, avec un index plein texte pour chercher dans les textes du Magistère.</p>
+          <p>Au début, le site était invisible pour les moteurs de recherche, comme beaucoup d'applications React. Plutôt que de tout réécrire, je prérends chaque page en HTML statique au moment de la construction. Le plan du site en compte aujourd'hui plus de 2 600.</p>
+
+          <h2>L'application</h2>
+          <div class="gallery phones">
+            <img src="../img/miradei-app-1.jpg" alt="Écran d'accueil de l'application Miradei" width="540" height="960" loading="lazy">
+            <img src="../img/miradei-app-2.jpg" alt="Écran du jour : évangile, confession, adoration" width="540" height="960" loading="lazy">
+            <img src="../img/miradei-app-3.jpg" alt="Globe des miracles dans l'application" width="540" height="960" loading="lazy">
+            <img src="../img/miradei-app-4.jpg" alt="Oratio, l'assistant de prière" width="540" height="960" loading="lazy">
+          </div>
+          <p>L'application est en React Native avec Expo. Elle doit fonctionner dans une église sans réseau, donc les textes sont embarqués et la Bible est gardée chapitre par chapitre dans une base locale. Elle existe en français, en anglais et en portugais. Les favoris et la progression se synchronisent avec le compte, et je peux mettre à jour le contenu sans publier une nouvelle version.</p>
+
+          <h2>Oratio</h2>
+          <p>Oratio est un assistant qui répond aux questions de foi. Un assistant de ce genre peut inventer ou se laisser détourner, alors je l'ai encadré. Il suit des consignes doctrinales strictes, un filtre relit chaque réponse, et une série de tests de détournement vérifie ces garde-fous. Des quotas par utilisateur et un plafond de dépense quotidien évitent les abus. Pour les réponses qui citent le Magistère, il s'appuie sur un service spécialisé.</p>
+
+          <h2>Sécurité</h2>
+          <p>Les mots de passe sont hachés avec bcrypt et la double authentification est disponible. Chaque session peut être révoquée, et l'utilisateur voit la liste des siennes. Le serveur refuse de démarrer s'il manque un secret de configuration. J'ai aussi mené un audit de sécurité interne, et je corrige ses constats au fil des versions.</p>
+
+          <h2>Sources et licences</h2>
+          <p>Le code est sous licence MIT et les textes rédigés sous Creative Commons BY-NC. La Bible est la traduction liturgique de l'AELF, citée comme il se doit, et les neuvaines viennent du domaine public. Si la licence d'un contenu change, il est retiré.</p>
+      </article>
+      <aside class="p-aside">
+        <h2>Rôle</h2>
+        <p>Développeur du site et de l'application. Responsable technique et sécurité depuis septembre 2026.</p>
+        <h2>Technique</h2>
+        <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Three.js</span><span class="chip">CesiumJS</span><span class="chip">Leaflet</span><span class="chip">Express</span><span class="chip">SQLite</span><span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">Nginx</span></div>
+        <a class="btn" href="https://miradei.com" target="_blank" rel="noopener">Ouvrir miradei.com</a>
+      </aside>
+    </div>
+
+    <div class="p-nav">
+      <a href="paroisse.html"><small><span aria-hidden="true">←</span> Projet précédent</small><b>Paroisse Brunoy Val d'Yerres</b></a>
+      <a class="next" href="herewejob.html"><small>Projet suivant <span aria-hidden="true">→</span></small><b>Herewejob</b></a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Alexandre Fernandes · Paris</div>
+</footer>
+
+<script src="../site.js" defer></script>
+</body>
+</html>

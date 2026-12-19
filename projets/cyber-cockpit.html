@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#130d08" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FDF6EE" media="(prefers-color-scheme: light)">
+<title>Cyber Cockpit · Alexandre Fernandes</title>
+<meta name="description" content="Cyber Cockpit : un tableau de bord local qui collecte les offres d'emploi en cybersécurité, les trie et prépare les candidatures.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="topbar" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Alexandre Fernandes <span>· Paris</span></a>
+    <ul>
+      <li><a href="../index.html#projets">Projets</a></li>
+      <li><a href="../index.html#parcours">Parcours</a></li>
+      <li><a href="../index.html#diplome">Diplôme</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="p-head">
+    <div class="wrap">
+      <a class="back" href="../index.html#projets"><span aria-hidden="true">←</span> Tous les projets</a>
+      <p class="tag" data-s="perso">Outil local d'automatisation · usage personnel</p>
+      <h1>Cyber Cockpit</h1>
+      <p class="lead">Mon outil personnel de recherche d'emploi en cybersécurité. Il tourne sur mon ordinateur et prépare mes candidatures.</p>
+      <div class="actions"><a class="btn" href="mailto:contact@afernandes-it.fr?subject=D%C3%A9monstration%20de%20Cyber%20Cockpit">Demander une démonstration</a></div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="p-cover"><img src="../img/cockpit-offres.jpg" alt="Quatre offres d'emploi affichées dans Cyber Cockpit, avec leur source et leurs boutons d'action" width="1368" height="414"></div>
+    <ul class="facts">
+      <li><b>14 sites</b><span>collectés automatiquement, plus France Travail et LinkedIn</span></li>
+      <li><b>15 cas</b><span>de référence pour tester le dédoublonnage</span></li>
+      <li><b>12 s</b><span>pour générer un CV adapté à une offre</span></li>
+      <li><b>100 % local</b><span>aucune base distante, aucune clé d'API payante</span></li>
+    </ul>
+
+    <div class="p-body">
+      <article class="p-main">
+          <h2>Pourquoi</h2>
+          <p>Herewejob couvre tous les métiers. Pour ma propre recherche en cybersécurité, je voulais quelque chose de plus précis, qui tourne sur mon ordinateur et qui m'aide aussi à préparer chaque candidature. Cyber Cockpit n'est pas en ligne et n'a qu'un utilisateur : moi.</p>
+
+          <h2>Comment il fonctionne</h2>
+          <p>Un petit serveur FastAPI se lance à l'ouverture de ma session et n'écoute que sur l'ordinateur. Toutes les trois à dix minutes selon le site, il interroge une quinzaine de sources : l'API de France Travail, les API de recherche de plusieurs sites d'emploi, et les pages carrières d'employeurs comme Sopra Steria ou Thales. Les offres arrivent dans une page web locale, triées par fraîcheur, et un son me prévient quand une nouvelle tombe. Une extension Chrome me permet d'y ajouter une offre vue ailleurs.</p>
+          <p>Si un site change sa page ou me bloque, les autres continuent et un voyant m'indique la panne. Je ne contourne pas les protections anti-robots : un site qui en utilise n'est pas collecté automatiquement.</p>
+
+          <h2>Les doublons</h2>
+          <p>C'est la partie sur laquelle j'ai le plus travaillé. Une même offre peut apparaître sur cinq sites, avec un intitulé raccourci, le nom d'un cabinet à la place de celui de l'employeur, ou seulement un extrait du texte. J'ai préféré une règle de décision lisible à un score opaque. L'outil compare l'intitulé, l'employeur ramené à un nom canonique, le lieu, et le texte découpé en petits fragments de cinq mots. Certaines différences interdisent la fusion, par exemple deux lieux incompatibles. Une quinzaine de cas réels servent de test à chaque modification.</p>
+
+          <h2>Préparer la candidature</h2>
+          <p>Pour chaque offre, l'outil peut produire un CV adapté et une lettre en PDF. L'annonce est lue par Claude, qui en tire le salaire, l'expérience demandée ou le télétravail, sans rien inventer quand l'information manque. Pour le CV, le modèle ne réécrit pas mon parcours. Il propose un titre et un ordre de compétences, et une liste de garde-fous l'empêche d'ajouter un outil que je ne pratique pas.</p>
+          <p>L'outil sait aussi remplir le formulaire de candidature dans le navigateur. Il s'arrête toujours avant l'envoi et n'a le droit ni de cocher des conditions, ni de saisir un mot de passe. C'est moi qui relis et qui envoie.</p>
+          <div class="shots">
+            <figure class="figure wide"><img src="../img/cockpit-candidature.jpg" alt="Panneau Candidature auto de Cyber Cockpit" width="1341" height="219" loading="lazy"><figcaption>La candidature assistée, qui s'arrête avant le bouton d'envoi.</figcaption></figure>
+            <figure class="figure wide"><img src="../img/cockpit-journal.jpg" alt="Journal de collecte de Cyber Cockpit" width="1551" height="966" loading="lazy"><figcaption>Le journal de collecte, avec pour chaque source le nombre d'offres lues et gardées.</figcaption></figure>
+          </div>
+
+          <h2>Ce qui a demandé des corrections</h2>
+          <p>J'ai retrouvé 89 offres qui disparaissaient du fil parce qu'elles avaient été republiées avec leur ancienne date. Des communes comme Courbevoie, écrites sans leur département, étaient jugées hors Île-de-France jusqu'à ce que j'ajoute la liste officielle des communes. Et la génération des documents était lente au début. Elle prend maintenant une douzaine de secondes pour un CV.</p>
+          <p>Le projet représente près de 14 000 lignes de Python et une centaine de versions depuis octobre 2026.</p>
+      </article>
+      <aside class="p-aside">
+        <h2>Rôle</h2>
+        <p>Créateur et développeur.</p>
+        <h2>Technique</h2>
+        <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">asyncio</span><span class="chip">JSON</span><span class="chip">Extension Chrome</span><span class="chip">python-docx</span><span class="chip">PyMuPDF</span><span class="chip">Claude</span></div>
+        <p class="note">Le code est privé. Je peux en faire une démonstration sur demande.</p>
+        <a class="btn" href="mailto:contact@afernandes-it.fr?subject=D%C3%A9monstration%20de%20Cyber%20Cockpit">Demander une démonstration</a>
+      </aside>
+    </div>
+
+    <div class="p-nav">
+      <a href="herewejob.html"><small><span aria-hidden="true">←</span> Projet précédent</small><b>Herewejob</b></a>
+      <a class="next" href="kintana.html"><small>Projet suivant <span aria-hidden="true">→</span></small><b>Kintana</b></a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Alexandre Fernandes · Paris</div>
+</footer>
+
+<script src="../site.js" defer></script>
+</body>
+</html>
